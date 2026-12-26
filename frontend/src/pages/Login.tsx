@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Shield, Lock, AlertCircle, ArrowRight, User as UserIcon } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Shield, Lock, AlertCircle, ArrowLeft, ArrowRight, User as UserIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export const Login: React.FC = () => {
@@ -37,15 +37,22 @@ export const Login: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8 font-sans selection:bg-blue-100 selection:text-blue-900">
-      {/* Top Branding & Link to Landing */}
       <div className="max-w-md w-full space-y-6">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Back to overview
+        </Link>
         <div className="text-center">
-          <div
-            onClick={() => navigate('/')}
+          <Link
+            to="/"
+            aria-label="Packet Patrol home"
             className="inline-flex p-3 bg-blue-600 rounded-2xl shadow-sm text-white cursor-pointer hover:bg-blue-700 transition-colors"
           >
-            <Shield className="w-8 h-8" />
-          </div>
+            <Shield className="w-8 h-8" aria-hidden="true" />
+          </Link>
           <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900">
             PACKETPATROL CONSOLE
           </h2>
@@ -59,7 +66,7 @@ export const Login: React.FC = () => {
 
         {/* Error Alert */}
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-xl p-3.5 flex items-start space-x-2.5 text-red-800 text-xs">
+          <div role="alert" className="bg-red-50 border border-red-200 rounded-xl p-3.5 flex items-start space-x-2.5 text-red-800 text-xs">
             <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
             <span className="leading-relaxed">{error}</span>
           </div>
@@ -69,7 +76,7 @@ export const Login: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded-2xl p-7 shadow-xs">
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
+              <label htmlFor="username" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
                 Operator ID / Username
               </label>
               <div className="relative">
@@ -77,6 +84,7 @@ export const Login: React.FC = () => {
                   <UserIcon className="h-4 w-4 text-slate-400" />
                 </div>
                 <input
+                  id="username"
                   type="text"
                   autoComplete="username"
                   value={username}
@@ -88,7 +96,7 @@ export const Login: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
+              <label htmlFor="password" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
                 Password
               </label>
               <div className="relative">
@@ -96,6 +104,7 @@ export const Login: React.FC = () => {
                   <Lock className="h-4 w-4 text-slate-400" />
                 </div>
                 <input
+                  id="password"
                   type="password"
                   autoComplete="current-password"
                   value={password}

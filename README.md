@@ -91,6 +91,15 @@ Read [the security and configuration notes](SECURITY.md) before connecting exter
 
 See [Contributing](CONTRIBUTING.md) for local checks, [the database guide](docs/database.md) for migration tests and [deployment](docs/deployment.md) for Docker Compose and hosting requirements.
 
+## Team
+
+A five-person team built Packet Patrol for the Microsoft Innovate Hackathon 2026.
+
+### Team members on GitHub
+
+- [Divesh Kumar Dubey](https://github.com/Divesh-Kumar01)
+- [Agrim Verma](https://github.com/agrimvermaac)
+
 ## Attribution
 
-Packet Patrol Team, Microsoft Innovate Hackathon 2026. See the supplied [license file](LICENSE). The [MITRE ATT&CK](https://attack.mitre.org/) reference data and [NIST publications](https://csrc.nist.gov/publications) come from their respective publishers.
+See the supplied [license file](LICENSE). The [MITRE ATT&CK](https://attack.mitre.org/) reference data and [NIST publications](https://csrc.nist.gov/publications) come from their respective publishers.
