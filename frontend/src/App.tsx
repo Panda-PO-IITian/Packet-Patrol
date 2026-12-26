@@ -1,3 +1,4 @@
+import { portfolio } from './lib/portfolio';
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -59,6 +60,10 @@ const AppLayout: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isScenarioModalOpen, setIsScenarioModalOpen] = useState(false);
   const [isApprovalsModalOpen, setIsApprovalsModalOpen] = useState(false);
+
+  if (portfolio && location.pathname !== '/' && location.pathname !== '/demo') {
+    return <Navigate to="/" replace />;
+  }
 
   // If public route, render standalone public views
   if (isPublicPage) {

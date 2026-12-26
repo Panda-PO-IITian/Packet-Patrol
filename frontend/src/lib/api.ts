@@ -1,3 +1,4 @@
+import { portfolio } from './portfolio';
 import {
   HealthStatus,
   ReadyStatus,
@@ -612,6 +613,10 @@ export async function loadFlagshipDemo(): Promise<ScenarioWorkbenchResponse> {
 }
 
 export async function fetchPublicDemo(): Promise<PublicDemoSnapshot> {
+  if (portfolio) {
+    const { default: snapshot } = await import('./public-demo.json');
+    return snapshot as unknown as PublicDemoSnapshot;
+  }
   const res = await fetch(`${API_BASE}/scenarios/public-demo`);
   return handleResponse<PublicDemoSnapshot>(res);
 }

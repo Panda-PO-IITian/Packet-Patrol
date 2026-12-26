@@ -1,0 +1,323 @@
+{
+  "id": "demo-scenario-01",
+  "scenario_key": "credential_compromise_data_exposure",
+  "title": "Credential Compromise & Customer Data Exposure",
+  "category": "Data Exfiltration",
+  "severity": "CRITICAL",
+  "severity_score": 9.5,
+  "severity_confidence": "HIGH",
+  "severity_rationale": "Assessed as CRITICAL severity (Score: 9.5/10.0, Confidence: HIGH) based on synthetic threat indicators: Credential stuffing on replication service account from external TEST-NET IP; unauthorized bulk query and staging of customer records.",
+  "severity_factors": [
+    {
+      "factor_id": "FACTOR_CREDENTIAL_COMPROMISE",
+      "name": "Data Exfiltration",
+      "weight": 3.0,
+      "matched_keywords": [
+        "T1110",
+        "T1078",
+        "T1530",
+        "T1048"
+      ],
+      "description": "Anomalous authentication sequence with 14 failed logins followed by successful login for 'svc_db_replication' and bulk PII database staging."
+    }
+  ],
+  "incident_type": "CREDENTIAL_COMPROMISE",
+  "threat_vector": "Credential stuffing on replication service account from external TEST-NET IP; unauthorized bulk query and staging of customer records.",
+  "description": "Anomalous authentication sequence with 14 failed logins followed by successful login for 'svc_db_replication' and bulk PII database staging.",
+  "raw_input": "09:02 Multiple failed login attempts detected on auth-core-01 for user 'svc_db_replication'.\n09:07 Successful authentication from unusual TEST-NET IP 198.51.100.45.\n09:10 Unusual internal resource access to Transaction DB and Core Customer DB.\n09:14 Sensitive-looking customer export accessed (2,450 customer records staged from customer_records / mock_bank_accounts).\n09:18 Analyst investigation begins.",
+  "recommended_action": "Simulate immediate account lock, block external IP 198.51.100.45, isolate Core Customer DB.",
+  "triggers_gdpr": true,
+  "status": "SIMULATION",
+  "challenge_nist_phase": "DETECTION_AND_ANALYSIS",
+  "owner": "Simulation Workspace",
+  "awareness_timestamp": "2026-12-26T10:00:00.601559+00:00",
+  "deadline_timestamp": "2026-12-29T10:00:00.601559+00:00",
+  "is_archived": false,
+  "is_demo": true,
+  "read_only": true,
+  "simulation_disclaimer": "SIMULATED ACTION — No production system was modified.",
+  "triage": {
+    "executive_summary": "Simulated analysis for Credential Compromise & Customer Data Exposure: Anomalous authentication sequence with 14 failed logins followed by successful login for 'svc_db_replication' and bulk PII database staging.",
+    "threat_vector": "Credential stuffing on replication service account from external TEST-NET IP; unauthorized bulk query and staging of customer records.",
+    "recommended_strategy": "Simulate immediate account lock, block external IP 198.51.100.45, isolate Core Customer DB.",
+    "confidence": 0.95,
+    "evidence": [
+      "Synthetic telemetry stream: 09:02 Multiple failed login attempts detected on auth-core-01 for user 'svc_db_replication'.",
+      "Forensic artifact: auth_proxy_capture_0902.log (LOG)"
+    ],
+    "inferences": [
+      "Observed pattern matching CREDENTIAL_COMPROMISE adversary behavior profile.",
+      "Potential operational exposure within Data Exfiltration scope."
+    ],
+    "recommendations": [
+      "Simulate immediate account lock, block external IP 198.51.100.45, isolate Core Customer DB.",
+      "Execute simulated dual-control response approval workflow."
+    ]
+  },
+  "findings": [
+    {
+      "id": "f-1",
+      "title": "Primary Vector: Data Exfiltration",
+      "description": "Anomalous authentication sequence with 14 failed logins followed by successful login for 'svc_db_replication' and bulk PII database staging.",
+      "severity": "CRITICAL",
+      "confidence": "HIGH",
+      "category": "CREDENTIAL_COMPROMISE",
+      "source_reference": "Synthetic Telemetry Analysis"
+    },
+    {
+      "id": "f-2",
+      "title": "Adversary Tactic & Execution Signal",
+      "description": "Credential stuffing on replication service account from external TEST-NET IP; unauthorized bulk query and staging of customer records.",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "category": "DETECTION",
+      "source_reference": "NIST SP 800-61 Rev. 3 Phase Analysis"
+    },
+    {
+      "id": "f-3",
+      "title": "Mitigation Target Identification",
+      "description": "Recommended playbook response: Simulate immediate account lock, block external IP 198.51.100.45, isolate Core Customer DB.",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "category": "RESPONSE_PLANNING",
+      "source_reference": "Automated IR Playbook Matching"
+    }
+  ],
+  "iocs": [
+    {
+      "id": "ioc-1",
+      "ioc_type": "IP",
+      "value": "198.51.100.45",
+      "confidence": "HIGH",
+      "context": "Simulated attacker origin or destination IP"
+    },
+    {
+      "id": "ioc-2",
+      "ioc_type": "USER_ACCOUNT",
+      "value": "Analyst",
+      "confidence": "HIGH",
+      "context": "Simulated target or compromised user identity"
+    },
+    {
+      "id": "ioc-3",
+      "ioc_type": "USER_ACCOUNT",
+      "value": "svc_db_replication",
+      "confidence": "HIGH",
+      "context": "Simulated target or compromised user identity"
+    }
+  ],
+  "techniques": [
+    {
+      "technique_id": "T1110",
+      "name": "Brute Force",
+      "tactic": "Credential Access",
+      "confidence": "HIGH",
+      "rationale": "Multiple consecutive failed authentications observed."
+    },
+    {
+      "technique_id": "T1078",
+      "name": "Valid Accounts",
+      "tactic": "Defense Evasion / Initial Access",
+      "confidence": "HIGH",
+      "rationale": "Abuse of legitimate credentials or service accounts."
+    },
+    {
+      "technique_id": "T1530",
+      "name": "Data from Cloud Storage / DB",
+      "tactic": "Collection",
+      "confidence": "HIGH",
+      "rationale": "Direct automated queries against sensitive datastores."
+    },
+    {
+      "technique_id": "T1048",
+      "name": "Exfiltration Over Alternative Protocol",
+      "tactic": "Exfiltration",
+      "confidence": "HIGH",
+      "rationale": "Data egress via non-standard or alternative protocol."
+    }
+  ],
+  "attack_graph": {
+    "nodes": [
+      {
+        "id": "adversary",
+        "type": "adversary",
+        "label": "External Threat Actor"
+      },
+      {
+        "id": "ingress",
+        "type": "network",
+        "label": "Perimeter Ingress"
+      },
+      {
+        "id": "vector",
+        "type": "technique",
+        "label": "Brute Force"
+      },
+      {
+        "id": "target",
+        "type": "asset",
+        "label": "Data Exfiltration Target"
+      },
+      {
+        "id": "artifact",
+        "type": "artifact",
+        "label": "auth_proxy_capture_0902.log"
+      }
+    ],
+    "edges": [
+      {
+        "source": "adversary",
+        "target": "ingress",
+        "label": "Inbound Connection"
+      },
+      {
+        "source": "ingress",
+        "target": "vector",
+        "label": "Exploitation Attempt"
+      },
+      {
+        "source": "vector",
+        "target": "target",
+        "label": "Impact / Lateral Access"
+      },
+      {
+        "source": "target",
+        "target": "artifact",
+        "label": "Forensic Footprint"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "ev-credential_compromise_data_exposure",
+      "filename": "auth_proxy_capture_0902.log",
+      "file_type": "LOG",
+      "size_bytes": 503,
+      "sha256": "92e8740dd7e29441bce98d9161df4de599ce88f28f4e0388530c0f3deab8c89d",
+      "description": "Forensic egress proxy and authentication logs capturing initial brute-force and export query.",
+      "collector": "SOC_SENSOR_SIMULATOR",
+      "collected_at": "2026-12-26T10:00:00.601559+00:00",
+      "excerpt": "2026-09-28T09:02:11Z [AUTH] FAILED login attempt for user 'svc_db_replication' from 198.51.100.45\n2026-09-28T09:02:35Z [AUTH] FAILED login attempt for user 'svc_db_replication' from 198.51.100.45\n2026-09-28T09:07:02Z [AUTH] SUCCESSFUL login for user 'svc_db_replication' from 198.51.100.45 (TEST-NET-2)\n2026-09-28T09:10:44Z [QUERY] SELECT * FROM customer_records WHERE currency='EUR' LIMIT 2500 -- al",
+      "is_simulated": true,
+      "storage_status": "IN_MEMORY_ONLY"
+    }
+  ],
+  "timeline": [
+    {
+      "sequence_number": 1,
+      "event_type": "INTAKE",
+      "action": "INCIDENT_INGEST",
+      "actor": "SIEM_AUTOMATION",
+      "timestamp": "2026-12-26T10:00:00.601559+00:00",
+      "block_hash": "bfecf58eaba872e85b1fa99d3a47dddd734aea9edf797b747fc13aa0575a2428",
+      "description": "Simulated incident intake generated from synthetic scenario: Credential Compromise & Customer Data Exposure.",
+      "is_simulated": true
+    },
+    {
+      "sequence_number": 2,
+      "event_type": "FORENSIC_TRIAGE",
+      "action": "AI_TRIAGE_COMPLETE",
+      "actor": "AI_ORCHESTRATOR",
+      "timestamp": "2026-12-26T10:02:00.601559+00:00",
+      "block_hash": "ffe2608aad776c76510d94dad3dbb213f7cc500dab1c6e9e86fc158c040991a8",
+      "description": "Automated triage executed. Type: CREDENTIAL_COMPROMISE. Severity: CRITICAL (Score: 9.5).",
+      "is_simulated": true
+    },
+    {
+      "sequence_number": 3,
+      "event_type": "EVIDENCE",
+      "action": "EVIDENCE_PRESERVED",
+      "actor": "SIMULATION_SENSOR",
+      "timestamp": "2026-12-26T10:05:00.601559+00:00",
+      "block_hash": "6342986d49503df1ff5c214188d8101a7c21edeeb7fa275ddf439d7eb3673597",
+      "description": "Synthetic evidence 'auth_proxy_capture_0902.log' verified in memory (SHA-256: 92e8740dd7e2...).",
+      "is_simulated": true
+    },
+    {
+      "sequence_number": 4,
+      "event_type": "COMPLIANCE",
+      "action": "GDPR_ARTICLE_33_EVALUATION",
+      "actor": "COMPLIANCE_ENGINE",
+      "timestamp": "2026-12-26T10:08:00.601559+00:00",
+      "block_hash": "cb71a84205c8664bc2d23a560368e789e7846a3ced7882b60e076b5e4d3a3fb9",
+      "description": "Statutory GDPR Article 33 trigger confirmed. 72-hour countdown clock initiated.",
+      "is_simulated": true
+    }
+  ],
+  "compliance": {
+    "framework": "EU_GDPR",
+    "jurisdiction": "EU_GDPR",
+    "organization_role": "CONTROLLER",
+    "personal_data_involvement": true,
+    "breach_confirmation": true,
+    "risk_to_individuals": "HIGH",
+    "requires_notification": true,
+    "awareness_timestamp": "2026-12-26T10:00:00.601559+00:00",
+    "deadline_timestamp": "2026-12-29T10:00:00.601559+00:00",
+    "regulatory_authority": "Data Protection Commission (DPC)",
+    "status": "ACTION REQUIRED",
+    "clock_hours_remaining": 71.7,
+    "required_action": "Prepare supervisory notification dossier, quantify affected data subjects, and coordinate formal filing with Data Protection Officer (DPO).",
+    "legal_disclaimer": "This is an operational compliance aid, not legal advice. Final legal and regulatory determinations require authorized organizational/legal review."
+  },
+  "response_actions": [
+    {
+      "id": "resp-sim-01",
+      "action": "Simulate immediate account lock",
+      "action_type": "CONTAINMENT",
+      "target": "Data Exfiltration Scope",
+      "why": "Disrupt active adversarial lateral progression and safeguard sensitive enterprise assets.",
+      "evidence": "Confirmed indicators of CREDENTIAL_COMPROMISE matching MITRE T1110.",
+      "inference": "High probability of further operational compromise without immediate perimeter isolation.",
+      "risk": "HIGH",
+      "priority": "P1",
+      "nist_phase": "CONTAINMENT",
+      "attack_technique": "T1110",
+      "confidence": "HIGH",
+      "approval_required": true,
+      "safety_disclaimer": "SIMULATED ACTION — No production system was modified.",
+      "status": "PENDING_APPROVAL",
+      "is_simulated": true
+    },
+    {
+      "id": "resp-sim-02",
+      "action": "Preserve Forensic Memory and System Snapshots",
+      "action_type": "FORENSIC_PRESERVATION",
+      "target": "Impacted Endpoints & Servers",
+      "why": "Capture volatile RAM and network socket tables for chain-of-custody verification.",
+      "evidence": "Observed execution artifacts and external network connection traces.",
+      "inference": "Volatile memory contains decryption keys or process injection traces.",
+      "risk": "LOW",
+      "priority": "P2",
+      "nist_phase": "DETECTION_AND_ANALYSIS",
+      "attack_technique": "T1005",
+      "confidence": "HIGH",
+      "approval_required": false,
+      "safety_disclaimer": "SIMULATED ACTION — No production system was modified.",
+      "status": "APPROVED",
+      "is_simulated": true
+    },
+    {
+      "id": "resp-sim-03",
+      "action": "Verify Perimeter Access Control Lists & Credentials",
+      "action_type": "ACCESS_HARDENING",
+      "target": "Identity & Gateway Policies",
+      "why": "Prevent re-entry through identical attack vector after initial containment.",
+      "evidence": "Known initial access vector logged in synthetic audit stream.",
+      "inference": "Adversary may retain secondary persistence mechanisms.",
+      "risk": "LOW",
+      "priority": "P3",
+      "nist_phase": "POST_INCIDENT",
+      "attack_technique": "T1078",
+      "confidence": "HIGH",
+      "approval_required": false,
+      "safety_disclaimer": "SIMULATED ACTION — No production system was modified.",
+      "status": "APPROVED",
+      "is_simulated": true
+    }
+  ],
+  "report_available": true,
+  "incident_id": "demo-scenario-01",
+  "incident_status": "SIMULATION",
+  "message": "Scenario 'Credential Compromise & Customer Data Exposure' loaded in stateless simulation mode."
+}

@@ -1,3 +1,4 @@
+import { portfolio, openRepository } from '../lib/portfolio';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -29,6 +30,7 @@ export const Landing: React.FC = () => {
   const { data: health } = useQuery({
     queryKey: ['health'],
     queryFn: fetchHealth,
+    enabled: !portfolio,
     refetchInterval: 30000,
   });
 
@@ -75,9 +77,9 @@ export const Landing: React.FC = () => {
           <div className="flex items-center space-x-3">
             <div className="hidden sm:flex items-center space-x-2 px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-mono text-slate-600">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>ORCHESTRATOR:</span>
+              <span>{portfolio ? 'MODE:' : 'ORCHESTRATOR:'}</span>
               <span className="font-semibold text-emerald-700">
-                {health?.status === 'ok' || health?.status === 'healthy' ? 'ONLINE' : 'ACTIVE'}
+                {portfolio ? 'SIMULATION' : health?.status === 'ok' || health?.status === 'healthy' ? 'ONLINE' : 'ACTIVE'}
               </span>
             </div>
 
@@ -99,10 +101,10 @@ export const Landing: React.FC = () => {
               </button>
             ) : (
               <button
-                onClick={() => navigate('/login')}
+                onClick={portfolio ? openRepository : () => navigate('/login')}
                 className="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-all shadow-xs flex items-center space-x-1.5"
               >
-                <span>Sign In</span>
+                <span>{portfolio ? 'GitHub' : 'Sign In'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
@@ -144,11 +146,11 @@ export const Landing: React.FC = () => {
             </button>
 
             <button
-              onClick={() => navigate(user ? '/dashboard' : '/login')}
+              onClick={portfolio ? openRepository : () => navigate(user ? '/dashboard' : '/login')}
               className="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 shadow-xs transition-all flex items-center justify-center space-x-2"
             >
               <Lock className="w-4 h-4 text-slate-500" />
-              <span>{user ? 'Open Active Dashboard' : 'Operator Sign In'}</span>
+              <span>{portfolio ? 'View on GitHub' : user ? 'Open Active Dashboard' : 'Operator Sign In'}</span>
             </button>
           </div>
 
@@ -549,7 +551,7 @@ export const Landing: React.FC = () => {
                 Inspect Scenario 01: Credential Compromise &amp; Customer Data Exposure
               </h3>
               <p className="mt-3 text-sm text-blue-100 leading-relaxed">
-                Test the live public preview without creating an account. Examine real AI triage outputs, interactive attack graphs, IOC indicators, the 72-hour countdown clock, and sealed SHA-256 timeline blocks.
+                Test the live public preview without creating an account. Examine simulated triage results, interactive attack graphs, IOC indicators, the 72-hour countdown clock, and sealed SHA-256 timeline blocks.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -562,10 +564,10 @@ export const Landing: React.FC = () => {
                 </button>
 
                 <button
-                  onClick={() => navigate('/login')}
+                  onClick={portfolio ? openRepository : () => navigate('/login')}
                   className="px-5 py-3 rounded-xl text-xs font-semibold text-white bg-blue-800/80 hover:bg-blue-800 border border-blue-400/30 transition-all flex items-center space-x-2"
                 >
-                  <span>Operator Login</span>
+                  <span>{portfolio ? 'Run the full workspace' : 'Operator Login'}</span>
                 </button>
               </div>
             </div>
@@ -614,10 +616,10 @@ export const Landing: React.FC = () => {
                 Public Live Demo
               </button>
               <button
-                onClick={() => navigate('/login')}
+                onClick={portfolio ? openRepository : () => navigate('/login')}
                 className="text-blue-600 hover:underline font-medium"
               >
-                Operator Console
+                {portfolio ? 'Source code' : 'Operator Console'}
               </button>
             </div>
           </div>

@@ -4,6 +4,21 @@
 
 Start with the local demo. A hosted installation needs a frontend, a running API, a database and a private place for files. Check storage retention, sleep policies, quotas and billing before choosing a host. This guide assumes no particular free plan.
 
+## Public portfolio on Vercel
+
+Select `frontend/` as the project root and keep the build settings from [vercel.json](../frontend/vercel.json). Leave `VITE_API_URL` unset for the read-only portfolio. The build loads a bundled copy of the synthetic public scenario on `/demo`. Visitors can inspect the case without an account. The clock and timestamps describe the recorded exercise. The public site links to the local setup for private operations.
+
+To preview this build locally, run the following from the repository root after installing the frontend dependencies.
+
+```sh
+VITE_PORTFOLIO=true npm --prefix frontend run build
+npm --prefix frontend run preview
+```
+
+To refresh the snapshot after a scenario change, run the full app locally in demo mode. Save only the response from `GET /api/v1/scenarios/public-demo` to `frontend/src/lib/public-demo.json`. Check that `is_demo` and `read_only` are true and review every field for synthetic content before committing. Never export a private case.
+
+A build with an explicit `VITE_API_URL` uses the full API instead. Configure that value only after the services below are ready.
+
 ## Local Docker configuration
 
 Compose runs PostgreSQL with pgvector, FastAPI and Caddy. Set a unique, randomly generated alphanumeric `POSTGRES_PASSWORD` in your private root `.env` before startup. Use a new PostgreSQL volume. Compose has its own database, independent of the local SQLite launcher.
