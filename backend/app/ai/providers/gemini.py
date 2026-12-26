@@ -1,4 +1,4 @@
-"""Gemini AI Provider using the google-genai SDK targeting gemini-3.8-flash."""
+"""Gemini AI Provider using the google-genai SDK targeting gemini-3.1-flash-lite."""
 
 import json
 import logging
@@ -25,7 +25,7 @@ class MalformedAIOutputError(ValueError):
 class GeminiProvider(AIProvider):
     """
     Live Gemini AI Provider using the official google-genai SDK.
-    Targets gemini-3.8-flash with structured JSON response schema enforcement.
+    Targets gemini-3.1-flash-lite with structured JSON response schema enforcement.
     Fully optional; gracefully reports unavailable if credentials are not configured.
     Strictly enforces schema validation and rejects invalid/unsupported output.
     """
@@ -36,7 +36,7 @@ class GeminiProvider(AIProvider):
         model: str | None = None,
     ):
         self._api_key = api_key if api_key is not None else settings.GEMINI_API_KEY
-        self._model = model or getattr(settings, "GEMINI_MODEL", "gemini-3.8-flash") or "gemini-3.8-flash"
+        self._model = model or getattr(settings, "GEMINI_MODEL", "gemini-3.1-flash-lite") or "gemini-3.1-flash-lite"
         self._client = None
 
     @property
@@ -49,7 +49,7 @@ class GeminiProvider(AIProvider):
 
     @property
     def model_name(self) -> str:
-        return self._model or "gemini-3.8-flash"
+        return self._model or "gemini-3.1-flash-lite"
 
     async def is_available(self) -> bool:
         """Gemini is operational only when API key is explicitly configured."""
@@ -99,50 +99,18 @@ class GeminiProvider(AIProvider):
         client = self._get_client()
         from google.genai import types
 
-        candidates = [self._model]
-        fallback_models = [
-            "gemini-3.5-flash",
-            "gemini-3.1-flash-lite",
-            "gemini-3.5-flash-lite",
-            "gemini-3-flash-preview",
-        ]
-        for m in fallback_models:
-            if m not in candidates:
-                candidates.append(m)
-
-        last_error = None
-        for candidate in candidates:
-            try:
-                config = types.GenerateContentConfig(
-                    system_instruction=system_instruction,
-                    response_mime_type="application/json",
-                    response_schema=response_schema,
-                    temperature=0.1,
-                    automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
-                )
-                response = await client.aio.models.generate_content(
-                    model=candidate,
-                    contents=contents,
-                    config=config,
-                )
-                raw_text = self._clean_json_text(response.text or "{}")
-                if raw_text and raw_text != "{}":
-                    if candidate != self._model:
-                        logger.info("Gemini call succeeded using fallback model: %s", candidate)
-                    return raw_text
-            except Exception as e:
-                last_error = e
-                err_msg = str(e)
-                if any(k in err_msg for k in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "high demand")):
-                    logger.warning(
-                        "Gemini model %s unavailable (%s). Trying next fallback candidate...",
-                        candidate,
-                        type(e).__name__,
-                    )
-                    continue
-                raise e
-
-        raise last_error
+        # Keep requests on the configured model. The orchestrator handles offline fallback.
+        config = types.GenerateContentConfig(
+            system_instruction=system_instruction,
+            response_mime_type="application/json",
+            response_schema=response_schema,
+            temperature=0.1,
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+        )
+        response = await client.aio.models.generate_content(
+            model=self._model, contents=contents, config=config
+        )
+        return self._clean_json_text(response.text or "{}")
 
     async def triage(self, raw_input: str, metadata: dict[str, Any]) -> TriageResult:
         system_prompt = (

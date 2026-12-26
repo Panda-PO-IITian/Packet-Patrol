@@ -1,9 +1,11 @@
 """Async database session and engine management."""
 
+import os
 from collections.abc import AsyncGenerator
 
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.pool import NullPool
 
 from app.core.config import settings
 
@@ -12,6 +14,9 @@ engine = create_async_engine(
     echo=settings.DEBUG,
     hide_parameters=True,
     pool_pre_ping=True,
+    **({"poolclass": NullPool, "connect_args": {"prepare_threshold": None}}
+       if os.getenv("VERCEL") == "1" and settings.database.drivername == "postgresql+psycopg"
+       else {}),
 )
 
 if engine.dialect.name == "sqlite":

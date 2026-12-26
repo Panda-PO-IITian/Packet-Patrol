@@ -1,6 +1,7 @@
 name: PacketPatrol CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "main", "master" ]
   pull_request:
@@ -55,6 +56,7 @@ jobs:
         run: |
           DATABASE_URL="sqlite+aiosqlite:///$RUNNER_TEMP/packetpatrol-ci.db" python -m tests.database_smoke
           DATABASE_URL="postgresql+asyncpg://packetpatrol:ephemeral_ci_db_only@localhost:5432/packetpatrol" python -m tests.database_smoke
+          PGPASSWORD=ephemeral_ci_db_only DATABASE_URL="sqlite+aiosqlite:///$RUNNER_TEMP/import-ci.db" python -m tests.cutover_smoke
 
       - name: Run Backend Tests
         env:
@@ -87,3 +89,53 @@ jobs:
         working-directory: frontend
         run: |
           npm run build
+
+  deploy:
+    name: Release verified main to Vercel
+    needs: [backend-lint-and-test, frontend-build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'Panda-PO-IITian/Packet-Patrol'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    concurrency:
+      group: packet-patrol-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check production access
+        id: access
+        env:
+          TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::Production deployment skipped. Configure the VERCEL_TOKEN repository secret."
+            exit 0
+          fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.access.outputs.configured == 'true'
+        with:
+          node-version: "22"
+      - name: Stage production files only
+        if: steps.access.outputs.configured == 'true'
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend run build
+          mkdir release
+          git archive HEAD api/index.py requirements.txt vercel.json backend/app backend/data backend/alembic.ini backend/migrations | tar -x -C release
+          cp -R frontend/dist release/public
+          npm install --global vercel@50
+      - name: Deploy current main and verify readiness
+        if: steps.access.outputs.configured == 'true'
+        working-directory: release
+        env:
+          VERCEL_ORG_ID: team_MLSCnsKWw3GWjx6vq5CtlNtb
+          VERCEL_PROJECT_ID: prj_1f1jG4q9ZwHEMMSE8BTadwmn67g7
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA" || exit 1
+          vercel deploy --prod --yes --token="$VERCEL_TOKEN"
+          curl -fsS --max-time 120 --retry 2 https://packet-patrol-soc.vercel.app/api/v1/ready | jq -e '.status == "ready"'

@@ -8,11 +8,22 @@ Start with the local demo. A hosted installation needs a frontend, a running API
 
 The hosted simulator uses the original Vite frontend and the [FastAPI entry point](../api/index.py) on the same origin. The public scenario stays separate from saved incidents. This configuration is intended for one small training team and fictional data only.
 
-- Build with `npm --prefix frontend ci` and `npm --prefix frontend run build`. Copy the **contents** of `frontend/dist/` to a clean `public/` directory. Deploy from the repository root with [vercel.json](../vercel.json), the root runtime requirements, the API entry point, and the backend app, reference datasets, Alembic configuration and migrations. Never upload local settings, caches or storage.
-- Use a dedicated private Blob store per environment. Only the backend should receive `BLOB_READ_WRITE_TOKEN`. Set the exact HTTPS frontend origin in the entry point if hosting on a different domain.
-- The first initialization of an empty store requires server-side `TRAINING_LEAD`, `TRAINING_NAME` and `TRAINING_INITIAL_HASH`. Generate a salted hash privately with the application's `hash_password` helper. The [training initializer](../backend/app/db/training.py) creates one lead with a required password change and eight simulated cases. After the first successful readiness check, disable the initial hash and redeploy. A populated store loads its existing records.
-- Each function restores SQLite and associated files into temporary storage. Changes are saved in versioned private snapshots. Conflicting writes can return 503. Refresh before retrying. Only a few recent versions are retained, so use separate backups if needed. Never share the store between projects.
-- Function request sizes, timeouts, Blob operations and storage have limits. Keep uploads small. Live events and login throttling are process-local. For larger teams use the PostgreSQL service configuration below, persistent file storage, shared event transport and centralized rate limiting.
+### Production releases
+
+[PacketPatrol CI](../.github/workflows/ci.yml) releases the current main commit after both test jobs succeed. Keep automatic Git deployments disabled in Vercel to avoid bypassing the checks. Add a team-scoped Vercel token to GitHub Actions as the repository secret `VERCEL_TOKEN`. The workflow skips publishing with a warning if this secret is missing. Run the workflow manually on main after rotating secrets. The [redirect](../vercel.json) retains the original path on the canonical host.
+
+### Existing workspace migration
+
+1. Keep the original private Blob store attached with `BLOB_READ_WRITE_TOKEN`. Back up the latest training snapshot privately and pause edits during cutover. Do not use preview deployments against the production database or store.
+2. Connect a dedicated empty PostgreSQL database with pgvector to Production. Use TLS and set `DATABASE_URL` for application traffic and `DATABASE_URL_UNPOOLED` for a direct migration connection. Both must point to the same database.
+3. Deploy and check `/api/v1/ready`. The first workspace request upgrades the schema and copies the latest private SQLite snapshot under a PostgreSQL advisory lock. The importer checks schema, row counts and file hashes. It refuses an unrelated populated database. Existing sessions expire. Operators sign in again with their existing credentials.
+4. Check `database_engine` for `postgresql`, verify case counts and download a saved report. Reports and uploads use private Blob objects. The old archives remain in place for recovery. A completed import blocks SQLite use if the database URL is later removed. Restore PostgreSQL connectivity instead of reverting to stale data. Keep the migration marker and configure separate database backups.
+
+Until a database URL is attached, the existing simulator uses its private SQLite snapshots. Quotas, upload limits and function timeouts apply. Live events and login throttling are process-local.
+
+### Gemini
+
+Set `GEMINI_API_KEY` as a sensitive Production variable on Vercel and redeploy. The hosted backend selects `gemini-3.1-flash-lite` by default. Override with `GEMINI_MODEL` or set `AI_PROVIDER=demo` to disable external analysis. Never put keys in the frontend, repository or build logs. Use synthetic data only. Authenticated analysis can send incident data to Google. The read-only public demo uses a static scenario. Verify the provider at `/api/v1/ai/status` and confirm a synthetic triage returns Gemini mode without fallback.
 
 ## Local Docker configuration
 

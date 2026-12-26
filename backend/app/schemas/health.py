@@ -20,6 +20,7 @@ class ReadyResponse(BaseModel):
 
     status: str = Field(default="ready", description="Overall readiness status")
     service: str = Field(default="packetpatrol-api", description="Service identifier")
+    database_engine: str = "unknown"
     database: str = Field(default="configured", description="Database subsystem status")
     storage: str = Field(default="accessible", description="Artifact storage subsystem status")
     timestamp: str = Field(..., description="UTC ISO8601 timestamp")

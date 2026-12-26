@@ -15,6 +15,7 @@ from app.models.compliance import Report
 from app.models.incident import Incident
 from app.models.user import User
 from app.schemas.compliance import ReportCreate, ReportResponse
+from app.services import artifacts
 from app.services.report_service import ReportService
 
 router = APIRouter()
@@ -99,6 +100,7 @@ async def download_report_pdf(
 
     root = (Path(settings.STORAGE_DIR) / "reports").resolve()
     file_path = root / str(report.incident_id) / f"{report.id}.pdf"
+    await artifacts.restore(file_path, report.sha256)
     if (
         not file_path.is_file()
         or file_path.resolve() != file_path

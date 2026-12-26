@@ -17,6 +17,7 @@ from app.models.audit import AuditLog
 from app.models.compliance import Report
 from app.repositories.compliance_repository import ComplianceRepository
 from app.repositories.incident_repository import IncidentRepository
+from app.services import artifacts
 from app.services.hash_chain_service import HashChainService
 from app.services.report_engine import IncidentReportEngine
 
@@ -71,6 +72,7 @@ class ReportService:
         storage_base.mkdir(parents=True, exist_ok=True)
 
         file_path = storage_base / f"{report_id}.pdf"
+        await artifacts.persist(pdf_bytes)
         with open(file_path, "wb") as f:
             f.write(pdf_bytes)
 

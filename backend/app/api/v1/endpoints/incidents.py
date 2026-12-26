@@ -59,6 +59,7 @@ from app.schemas.response_action import (
     ResponseActionResponse,
 )
 from app.schemas.standards import IncidentTechniqueCreate, IncidentTechniqueResponse
+from app.services import artifacts
 from app.services.attack_graph_service import AttackGraphService
 from app.services.compliance_service import ComplianceService
 from app.services.event_stream_service import EventStreamService
@@ -748,6 +749,7 @@ async def upload_incident_evidence(
     storage_dir.mkdir(parents=True, exist_ok=True)
     file_path = storage_dir / f"{uuid.uuid4()}.bin"
 
+    await artifacts.persist(content_bytes)
     with open(file_path, "xb") as f:
         f.write(content_bytes)
 

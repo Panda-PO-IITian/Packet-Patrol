@@ -104,7 +104,7 @@ class Settings(BaseSettings):
     # AI Configuration
     AI_PROVIDER: Literal["demo", "gemini"] = "demo"  # 'demo' or 'gemini'
     GEMINI_API_KEY: str = Field(default="", repr=False)
-    GEMINI_MODEL: str = "gemini-3.8-flash"
+    GEMINI_MODEL: str = "gemini-3.1-flash-lite"
 
     # Directories
     STORAGE_DIR: str = str((PROJECT_ROOT / "storage").resolve())
@@ -126,7 +126,6 @@ class Settings(BaseSettings):
             training = (
                 os.getenv("VERCEL") == "1"
                 and bool(os.getenv("BLOB_READ_WRITE_TOKEN"))
-                and self.AI_PROVIDER == "demo"
                 and self.DATABASE_URL == "sqlite+aiosqlite:////tmp/packet-patrol-workspace/training.db"
                 and self.STORAGE_DIR == "/tmp/packet-patrol-workspace"
             )

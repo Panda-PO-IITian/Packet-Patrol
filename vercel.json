@@ -2,10 +2,32 @@
   "framework": null,
   "outputDirectory": "public",
   "functions": {
-    "api/index.py": { "includeFiles": "backend/**", "maxDuration": 120 }
+    "api/index.py": {
+      "includeFiles": "backend/**",
+      "maxDuration": 120
+    }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "packet-patrol-panda-po-iitian.vercel.app"
+        }
+      ],
+      "destination": "https://packet-patrol-soc.vercel.app/:path*",
+      "permanent": true
+    }
   ]
 }

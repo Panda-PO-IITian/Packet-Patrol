@@ -67,6 +67,7 @@ async def get_ready() -> ReadyResponse:
     return ReadyResponse(
         status="ready" if is_ready else "degraded",
         service="packetpatrol-api",
+        database_engine=settings.database.get_backend_name(),
         database=db_status,
         storage=storage_status,
         timestamp=datetime.now(UTC).isoformat(),

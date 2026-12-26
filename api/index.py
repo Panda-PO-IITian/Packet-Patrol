@@ -1,4 +1,4 @@
-"""Small, single-team training deployment. All durable state is in private Blob."""
+"""Small, single-team training deployment. PostgreSQL with private Blob artifacts."""
 import asyncio
 import hashlib
 import io
@@ -6,6 +6,9 @@ import logging
 import os
 import shutil
 import sys
+from contextlib import contextmanager
+
+from sqlalchemy import text
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -24,13 +27,20 @@ from vercel.blob import (
 SOURCE = Path(__file__).resolve().parents[1] / "backend"
 ROOT = Path("/tmp/packet-patrol-workspace")
 sys.path.insert(0, str(SOURCE))
+POSTGRES = bool(os.getenv("DATABASE_URL"))
+if not POSTGRES:
+    os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{ROOT}/training.db"
+elif not os.environ["DATABASE_URL"].startswith(("postgres://", "postgresql://", "postgresql+psycopg://")):
+    raise RuntimeError("Expected a PostgreSQL connection string")
+os.environ.setdefault("GEMINI_MODEL", "gemini-3.1-flash-lite")
+os.environ.setdefault("AI_PROVIDER", "gemini" if os.getenv("GEMINI_API_KEY", "").strip() else "demo")
 os.environ.update(
-    ENVIRONMENT="production", DEBUG="false", AI_PROVIDER="demo",
+    ENVIRONMENT="production", DEBUG="false",
     BACKEND_CORS_ORIGINS="https://packet-patrol-soc.vercel.app",
     STORAGE_DIR=str(ROOT), DATA_DIR=str(SOURCE / "data"),
-    DATABASE_URL=f"sqlite+aiosqlite:///{ROOT}/training.db",
 )
 
+from app.db.cutover import ensure_workspace, verified_content
 from app.db.initialize import initialize
 from app.db.session import engine
 from app.db.training import populate
@@ -39,6 +49,8 @@ from app.main import app as api
 PREFIX = "training/v1/"
 lock = asyncio.Lock()
 version = -1
+initialized = False
+CUTOVER = "workspace/v2/postgresql"
 log = logging.getLogger("workspace")
 
 
@@ -129,6 +141,47 @@ async def refresh():
     await save(0)
 
 
+
+@contextmanager
+def snapshot(path):
+    from vercel.blob import sync
+    from app.services.artifacts import key as file_key
+
+    def latest():
+        return max(int(Path(row.pathname).stem) for row in sync.query_blobs(prefix=PREFIX)
+                   if row.pathname.endswith(".zip") and Path(row.pathname).stem.isdigit())
+
+    number = latest()
+    with ZipFile(io.BytesIO(sync.get_blob(key(number), access="private").body)) as archive:
+        path.write_bytes(archive.read("training.db"))
+
+        def save_file(name, digest):
+            content = verified_content(archive.read(name), digest)
+            sync.put_blob(file_key(digest), content, access="private",
+                          add_random_suffix=False, allow_overwrite=True)
+
+        yield number, save_file
+        if number != latest():
+            raise RuntimeError("Workspace changed during import")
+
+
+async def postgres_request(request, call_next):
+    global initialized
+    if not initialized:
+        async with lock:
+            if not initialized:
+                direct = os.getenv("DATABASE_URL_UNPOOLED") or os.environ["DATABASE_URL"]
+                await asyncio.to_thread(ensure_workspace, direct, snapshot)
+                async with engine.connect() as conn:
+                    await conn.execute(text("SELECT snapshot FROM packetpatrol_import"))
+                await put_blob(CUTOVER, b"postgresql", access="private", allow_overwrite=True,
+                               add_random_suffix=False)
+                initialized = True
+    if request.url.path == "/api/v1/ready":
+        await head_blob(CUTOVER)
+    return await call_next(request)
+
+
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 
@@ -141,8 +194,20 @@ async def workspace(request, call_next):
     if path not in {"/api/v1/ready", "/api/v1/auth/login", "/api/v1/scenarios",
                     "/api/v1/attack/techniques", "/api/v1/attack/version"} and not request.headers.get("authorization"):
         return JSONResponse({"detail": "Sign in required"}, status_code=401)
+    if POSTGRES:
+        try:
+            return await postgres_request(request, call_next)
+        except Exception as exc:
+            log.error("PostgreSQL workspace unavailable: %s", type(exc).__name__)
+            return JSONResponse({"detail": "Workspace unavailable."}, status_code=503)
     async with lock:
         try:
+            try:
+                await head_blob(CUTOVER)
+            except BlobNotFoundError:
+                pass
+            else:
+                raise RuntimeError("Restore DATABASE_URL after cutover")
             await refresh()
             old = version
             # Buffer responses to writes until their commits are durable.
