@@ -1,0 +1,63 @@
+# Private configuration
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+.secrets/
+.npmrc
+
+# Local database, reports, uploads and backups
+storage/
+!/storage/
+/storage/*
+!/storage/.gitkeep
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite3
+*.sqlite*
+*.bak
+*.dump
+*.raw
+*.log
+*.zip
+data/cache/
+data/attack/enterprise-attack*.json
+
+# Python
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+
+# Frontend and builds
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+*.tsbuildinfo
+coverage/
+.vercel/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~

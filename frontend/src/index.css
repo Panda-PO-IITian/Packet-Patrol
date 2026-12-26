@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0B0F19] text-gray-100 font-sans;
+  }
+}
+
+/* React Flow Dark SOC Theme Overrides */
+.react-flow__edge-textbg {
+  fill: #111827 !important;
+  stroke: #374151 !important;
+  stroke-width: 1px !important;
+  rx: 6px !important;
+  ry: 6px !important;
+}
+
+.react-flow__edge-text {
+  fill: #38bdf8 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+
+.react-flow__controls {
+  background: #111827 !important;
+  border: 1px solid #374151 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5) !important;
+}
+
+.react-flow__controls-button {
+  background: #111827 !important;
+  border-bottom: 1px solid #1f2937 !important;
+  fill: #9ca3af !important;
+  color: #9ca3af !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #1f2937 !important;
+  fill: #38bdf8 !important;
+  color: #38bdf8 !important;
+}
+
+/* Clean handle bounds with invisible connection ports so arrowheads dock perfectly */
+.react-flow__handle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 6px !important;
+  height: 6px !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.react-flow__edge-path {
+  stroke-linecap: round;
+}

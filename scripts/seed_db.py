@@ -1,0 +1,11 @@
+"""Run migrations and load the bundled data from the repository root."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+
+from app.db.initialize import main
+
+if __name__ == "__main__":
+    main()
