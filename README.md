@@ -8,11 +8,11 @@ At 09:02, a bank service account fails to sign in several times. Five minutes la
 
 Packet Patrol lets analysts and leads work through those questions together. Analysts can map events to MITRE ATT&CK, inspect evidence and propose a response. A second operator reviews the request before the simulator changes a mock asset. The team can verify the timeline and export a PDF report or STIX data.
 
-**[Open the live demo](https://packet-patrol-panda-po-iitian.vercel.app/demo)** · [Run locally](#run-the-demo) · [Screenshot tour](docs/walkthrough.md) · [Architecture](docs/architecture.md) · [API guide](docs/api.md) · [Deployment](docs/deployment.md)
+**[Open the live demo](https://packet-patrol-soc.vercel.app/demo)** · [Run locally](#run-the-demo) · [Screenshot tour](docs/walkthrough.md) · [Architecture](docs/architecture.md) · [API guide](docs/api.md) · [Deployment](docs/deployment.md)
 
 ![Lead dashboard showing six synthetic incidents, severity distribution, review deadlines and pending approvals](docs/screenshots/dashboard.png)
 
-The [hosted preview](https://packet-patrol-panda-po-iitian.vercel.app/) shows a read-only synthetic case. Run the full stack locally for operator accounts, saved incidents and reports.
+The [hosted simulator](https://packet-patrol-soc.vercel.app/) offers a public read-only case and a separate [operator sign-in](https://packet-patrol-soc.vercel.app/login). Use synthetic data only. Run a local copy to create your own lead account.
 
 ## Choose a starting point
 

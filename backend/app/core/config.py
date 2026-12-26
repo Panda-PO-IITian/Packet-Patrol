@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -122,10 +123,17 @@ class Settings(BaseSettings):
         if self.AI_PROVIDER == "gemini" and not self.GEMINI_API_KEY.strip():
             raise ValueError("Gemini mode requires a backend API key.")
         if self.ENVIRONMENT == "production":
+            training = (
+                os.getenv("VERCEL") == "1"
+                and bool(os.getenv("BLOB_READ_WRITE_TOKEN"))
+                and self.AI_PROVIDER == "demo"
+                and self.DATABASE_URL == "sqlite+aiosqlite:////tmp/packet-patrol-workspace/training.db"
+                and self.STORAGE_DIR == "/tmp/packet-patrol-workspace"
+            )
             if (
                 self.DEBUG
                 or not self.DATABASE_URL
-                or not self.DATABASE_URL.startswith(
+                or not training and not self.DATABASE_URL.startswith(
                     (
                         "postgres://",
                         "postgresql://",

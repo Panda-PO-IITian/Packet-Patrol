@@ -110,7 +110,7 @@ class IncidentService:
 
         return title, desc, inc_type, clean_text, severity
 
-    async def create_incident(self, data: IncidentCreate, creator: str = "SYSTEM") -> Incident:
+    async def create_incident(self, data: IncidentCreate, creator: str = "SYSTEM", *, recorded_at: datetime | None = None) -> Incident:
         creator_normalized = creator
         if creator_normalized == "c_harris":
             creator_normalized = "claire.harris"
@@ -173,6 +173,8 @@ class IncidentService:
             severity_assessed_at=assessment.assessed_at,
             severity_assessment_version=assessment.version,
         )
+        if recorded_at is not None:
+            incident.created_at = incident.updated_at = recorded_at
         created = await self.repo.create(incident)
 
         await HashChainService.append_event(

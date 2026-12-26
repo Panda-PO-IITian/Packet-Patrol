@@ -1,4 +1,3 @@
-import { portfolio } from '../lib/portfolio';
 import { useQueryClient } from '@tanstack/react-query';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, UserRole } from '../types';
@@ -23,10 +22,10 @@ const TOKEN_KEY = 'packetpatrol_token';
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const queryClient = useQueryClient();
   const [user, setUser] = useState<User | null>(null);
-  const [restoring, setRestoring] = useState(() => !portfolio && !!sessionStorage.getItem(TOKEN_KEY));
+  const [restoring, setRestoring] = useState(() => !!sessionStorage.getItem(TOKEN_KEY));
 
   useEffect(() => {
-    if (portfolio || !sessionStorage.getItem(TOKEN_KEY)) return;
+    if (!sessionStorage.getItem(TOKEN_KEY)) return;
     let active = true;
     fetchCurrentUser()
       .then(profile => { if (active) setUser(profile); })

@@ -4,20 +4,15 @@
 
 Start with the local demo. A hosted installation needs a frontend, a running API, a database and a private place for files. Check storage retention, sleep policies, quotas and billing before choosing a host. This guide assumes no particular free plan.
 
-## Public portfolio on Vercel
+## Vercel training workspace
 
-Select `frontend/` as the project root and keep the build settings from [vercel.json](../frontend/vercel.json). Leave `VITE_API_URL` unset for the read-only portfolio. The build loads a bundled copy of the synthetic public scenario on `/demo`. Visitors can inspect the case without an account. The clock and timestamps describe the recorded exercise. The public site links to the local setup for private operations.
+The hosted simulator uses the original Vite frontend and the [FastAPI entry point](../api/index.py) on the same origin. The public scenario stays separate from saved incidents. This configuration is intended for one small training team and fictional data only.
 
-To preview this build locally, run the following from the repository root after installing the frontend dependencies.
-
-```sh
-VITE_PORTFOLIO=true npm --prefix frontend run build
-npm --prefix frontend run preview
-```
-
-To refresh the snapshot after a scenario change, run the full app locally in demo mode. Save only the response from `GET /api/v1/scenarios/public-demo` to `frontend/src/lib/public-demo.json`. Check that `is_demo` and `read_only` are true and review every field for synthetic content before committing. Never export a private case.
-
-A build with an explicit `VITE_API_URL` uses the full API instead. Configure that value only after the services below are ready.
+- Build with `npm --prefix frontend ci` and `npm --prefix frontend run build`. Copy the **contents** of `frontend/dist/` to a clean `public/` directory. Deploy from the repository root with [vercel.json](../vercel.json), the root runtime requirements, the API entry point, and the backend app, reference datasets, Alembic configuration and migrations. Never upload local settings, caches or storage.
+- Use a dedicated private Blob store per environment. Only the backend should receive `BLOB_READ_WRITE_TOKEN`. Set the exact HTTPS frontend origin in the entry point if hosting on a different domain.
+- The first initialization of an empty store requires server-side `TRAINING_LEAD`, `TRAINING_NAME` and `TRAINING_INITIAL_HASH`. Generate a salted hash privately with the application's `hash_password` helper. The [training initializer](../backend/app/db/training.py) creates one lead with a required password change and eight simulated cases. After the first successful readiness check, disable the initial hash and redeploy. A populated store loads its existing records.
+- Each function restores SQLite and associated files into temporary storage. Changes are saved in versioned private snapshots. Conflicting writes can return 503. Refresh before retrying. Only a few recent versions are retained, so use separate backups if needed. Never share the store between projects.
+- Function request sizes, timeouts, Blob operations and storage have limits. Keep uploads small. Live events and login throttling are process-local. For larger teams use the PostgreSQL service configuration below, persistent file storage, shared event transport and centralized rate limiting.
 
 ## Local Docker configuration
 
