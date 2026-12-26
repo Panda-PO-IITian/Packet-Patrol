@@ -126,16 +126,14 @@ jobs:
           mkdir release
           git archive HEAD api/index.py requirements.txt vercel.json backend/app backend/data backend/alembic.ini backend/migrations | tar -x -C release
           cp -R frontend/dist release/public
-          npm install --global vercel@50
       - name: Deploy current main and verify readiness
         if: steps.access.outputs.configured == 'true'
         working-directory: release
         env:
-          VERCEL_ORG_ID: team_MLSCnsKWw3GWjx6vq5CtlNtb
           VERCEL_PROJECT_ID: prj_1f1jG4q9ZwHEMMSE8BTadwmn67g7
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA" || exit 1
-          vercel deploy --prod --yes --token="$VERCEL_TOKEN"
-          curl -fsS --max-time 120 --retry 2 https://packet-patrol-soc.vercel.app/api/v1/ready | jq -e '.status == "ready"'
+          node ../scripts/deploy-vercel.mjs
+          curl -fsS --max-time 120 --retry 2 https://packet-patrol-soc.vercel.app/api/v1/ready | jq -e '.status == "ready" and .database_engine == "postgresql"'
