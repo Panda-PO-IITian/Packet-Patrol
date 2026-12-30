@@ -88,17 +88,21 @@ export const LiveDemo: React.FC = () => {
   return <Exercise key={session} restart={() => reset((s) => s + 1)} />;
 };
 
+function layoutForScreen(): 'column' | 'fold' | 'row' {
+  return window.innerWidth < 800
+    ? 'column'
+    : window.innerWidth < 1740
+      ? 'fold'
+      : 'row';
+}
 function DemoPath() {
-  const [vertical, setVertical] = useState(() => window.innerWidth < 1000);
+  const [layout, setLayout] = useState(layoutForScreen);
   React.useEffect(() => {
-    const query = window.matchMedia('(max-width: 999px)');
-    const resize = () => setVertical(query.matches);
-    query.addEventListener('change', resize);
-    return () => query.removeEventListener('change', resize);
+    const resize = () => setLayout(layoutForScreen());
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
   }, []);
-  return (
-    <AttackGraph key={String(vertical)} graphData={graph} vertical={vertical} />
-  );
+  return <AttackGraph key={layout} graphData={graph} trainingLayout={layout} />;
 }
 
 function Exercise({ restart }: { restart: () => void }) {
@@ -126,7 +130,7 @@ function Exercise({ restart }: { restart: () => void }) {
       : stage === 2
         ? 'Response planning'
         : stage
-          ? 'Analyzing'
+          ? 'Triaged'
           : 'New';
   const phase = closed
     ? 'Post-incident'

@@ -13,11 +13,13 @@ import { GitBranch } from 'lucide-react';
 import { AttackGraphResponse } from '../types';
 
 interface AttackGraphProps {
-  vertical?: boolean;
+  trainingLayout?: 'column' | 'fold' | 'row';
   graphData?: AttackGraphResponse | null;
 }
 
-export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, vertical = false }) => {
+export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, trainingLayout }) => {
+  const vertical = trainingLayout === 'column';
+  const fold = trainingLayout === 'fold';
   const hasNodes = Boolean(graphData && graphData.nodes && graphData.nodes.length > 0);
 
   const { nodes, edges } = useMemo(() => {
@@ -31,9 +33,12 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, vertical = 
       const sublabel = n.data.sublabel || n.data.asset || (n.data.technique ? `MITRE ${n.data.technique}` : '');
       return {
         id: n.id,
-        position: vertical ? { x: 50, y: index * 155 } : { x: n.position.x || 50, y: n.position.y || 140 },
-        sourcePosition: vertical ? Position.Bottom : Position.Right,
-        targetPosition: vertical ? Position.Top : Position.Left,
+        // Fit the four-event exercise around a single bend on laptop screens.
+        position: vertical ? { x: 50, y: index * 155 }
+          : fold ? { x: index === 1 || index === 2 ? 415 : 0, y: index < 2 ? 0 : 182 }
+          : { x: n.position.x || 50, y: n.position.y || 140 },
+        sourcePosition: vertical || (fold && index === 1) ? Position.Bottom : fold && index === 2 ? Position.Left : Position.Right,
+        targetPosition: vertical || (fold && index === 2) ? Position.Top : fold && index === 3 ? Position.Right : Position.Left,
         data: {
           label: `${n.data.label}${sublabel ? `\n(${sublabel})` : ''}`,
         },
@@ -43,7 +48,7 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, vertical = 
           border: isDirect ? '2px solid #2563eb' : '2px dashed #9333ea',
           borderRadius: '8px',
           padding: '10px 14px',
-          fontSize: '12px',
+          fontSize: trainingLayout ? '14px' : '12px',
           fontWeight: 600,
           width: 220,
           height: 84,
@@ -77,7 +82,7 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, vertical = 
         label: cleanLabel,
         labelStyle: {
           fill: isDirect ? '#1d4ed8' : '#7e22ce',
-          fontSize: 9,
+          fontSize: trainingLayout ? 11 : 9,
           fontWeight: 700,
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
           letterSpacing: '0.04em',
@@ -107,7 +112,7 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, vertical = 
     });
 
     return { nodes: convertedNodes, edges: convertedEdges };
-  }, [graphData, vertical]);
+  }, [graphData, vertical, fold, trainingLayout]);
 
   if (!hasNodes) {
     return (
@@ -157,7 +162,7 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, vertical = 
           },
         }}
         fitView
-        fitViewOptions={{ padding: vertical ? 0.08 : 0.2 }}
+        fitViewOptions={{ padding: trainingLayout ? 0.08 : 0.2, maxZoom: trainingLayout ? 1.2 : 2 }}
       >
         <Background color="#cbd5e1" gap={16} />
         <Controls className="bg-white border border-slate-200 text-slate-700 shadow-xs" />

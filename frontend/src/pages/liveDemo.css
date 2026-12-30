@@ -459,24 +459,57 @@
     display: none;
   }
 }
-@media (max-width: 999px) {
+
+.ppDemo .attackCanvas {
+  height: 448px;
+  display: flex;
+  flex-direction: column;
+}
+.ppDemo .attackLegend {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex: none;
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.ppDemo .attackLegend > div {
+  margin: 0;
+}
+.ppDemo .attackCanvas .react-flow {
+  min-height: 0;
+  flex: 1;
+}
+.ppDemo .react-flow__edge-textbg {
+  fill: white !important;
+}
+.ppDemo .react-flow__controls-button {
+  background: white;
+  color: #334155;
+  fill: currentColor;
+}
+.ppDemo .react-flow__controls-button svg {
+  fill: currentColor;
+}
+@media (max-width: 799px) {
   .ppDemo .attackCanvas {
-    height: 695px;
-    display: flex;
-    flex-direction: column;
+    height: 710px;
   }
   .ppDemo .attackLegend {
-    position: static;
-    flex: none;
-    box-shadow: none;
-    border: 0;
-    border-bottom: 1px solid var(--line);
+    display: grid;
+    justify-content: start;
+    gap: 4px;
   }
   .ppDemo .attackLegend span {
     font-size: 10px;
   }
-  .ppDemo .attackCanvas .react-flow {
-    min-height: 0;
-    flex: 1;
+}
+@media (min-width: 1740px) {
+  .ppDemo .attackCanvas {
+    height: 330px;
   }
 }
