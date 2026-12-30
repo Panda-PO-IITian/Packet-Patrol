@@ -18,7 +18,7 @@ The [hosted simulator](https://packet-patrol-soc.vercel.app/) offers an interact
 
 | Experience | What you can try | What gets saved |
 | --- | --- | --- |
-| Public demo | Inspect one incident, run triage, investigate the attack path and choose a response | No changes to the incident queue |
+| Public demo | Trace a single incident from triage and evidence verification through simulated lead review, recovery and a printable report | No changes to the incident queue |
 | Scenario workbench | Sign in and rehearse one of 19 scenarios | Rehearsals stay separate from saved cases |
 | Operator console | Create an incident, attach evidence, request a decision and generate a report | Case records in the database, evidence and PDFs in private storage |
 
