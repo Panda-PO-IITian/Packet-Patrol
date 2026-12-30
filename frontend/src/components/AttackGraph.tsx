@@ -13,10 +13,11 @@ import { GitBranch } from 'lucide-react';
 import { AttackGraphResponse } from '../types';
 
 interface AttackGraphProps {
+  vertical?: boolean;
   graphData?: AttackGraphResponse | null;
 }
 
-export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData }) => {
+export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, vertical = false }) => {
   const hasNodes = Boolean(graphData && graphData.nodes && graphData.nodes.length > 0);
 
   const { nodes, edges } = useMemo(() => {
@@ -25,14 +26,14 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData }) => {
     }
 
     // Convert API nodes with uniform height, vertical centering, and level handle alignment
-    const convertedNodes: Node[] = graphData.nodes.map((n) => {
+    const convertedNodes: Node[] = graphData.nodes.map((n, index) => {
       const isDirect = n.data.is_direct_evidence ?? (n.data.evidence_type === 'DIRECT_EVIDENCE');
       const sublabel = n.data.sublabel || n.data.asset || (n.data.technique ? `MITRE ${n.data.technique}` : '');
       return {
         id: n.id,
-        position: { x: n.position.x || 50, y: n.position.y || 140 },
-        sourcePosition: Position.Right,
-        targetPosition: Position.Left,
+        position: vertical ? { x: 50, y: index * 155 } : { x: n.position.x || 50, y: n.position.y || 140 },
+        sourcePosition: vertical ? Position.Bottom : Position.Right,
+        targetPosition: vertical ? Position.Top : Position.Left,
         data: {
           label: `${n.data.label}${sublabel ? `\n(${sublabel})` : ''}`,
         },
@@ -106,7 +107,7 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData }) => {
     });
 
     return { nodes: convertedNodes, edges: convertedEdges };
-  }, [graphData]);
+  }, [graphData, vertical]);
 
   if (!hasNodes) {
     return (
@@ -130,9 +131,9 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData }) => {
   }
 
   return (
-    <div className="h-[480px] w-full bg-slate-50/50 rounded-xl border border-slate-200/80 relative overflow-hidden shadow-xs">
+    <div className="attackCanvas h-[480px] w-full bg-slate-50/50 rounded-xl border border-slate-200/80 relative overflow-hidden shadow-xs">
       {/* Legend Badge */}
-      <div className="absolute top-3 left-3 z-10 bg-white/95 border border-slate-200 rounded-lg p-3 text-xs space-y-1.5 backdrop-blur-xs shadow-xs">
+      <div className="attackLegend absolute top-3 left-3 z-10 bg-white/95 border border-slate-200 rounded-lg p-3 text-xs space-y-1.5 backdrop-blur-xs shadow-xs">
         <div className="font-semibold text-slate-900">ATTACK PATH TAXONOMY</div>
         <div className="flex items-center space-x-2">
           <span className="w-3 h-3 rounded-sm bg-white border-2 border-blue-600"></span>
@@ -156,7 +157,7 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData }) => {
           },
         }}
         fitView
-        fitViewOptions={{ padding: 0.2 }}
+        fitViewOptions={{ padding: vertical ? 0.08 : 0.2 }}
       >
         <Background color="#cbd5e1" gap={16} />
         <Controls className="bg-white border border-slate-200 text-slate-700 shadow-xs" />

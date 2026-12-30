@@ -12,13 +12,13 @@ Packet Patrol lets analysts and leads work through those questions together. Ana
 
 ![Lead dashboard showing six synthetic incidents, severity distribution, review deadlines and pending approvals](docs/screenshots/dashboard.png)
 
-The [hosted simulator](https://packet-patrol-soc.vercel.app/) offers a public read-only case and a separate [operator sign-in](https://packet-patrol-soc.vercel.app/login). Use synthetic data only. Run a local copy to create your own lead account.
+The [hosted simulator](https://packet-patrol-soc.vercel.app/) offers an interactive training case with local-only decisions and a separate [operator sign-in](https://packet-patrol-soc.vercel.app/login). Use synthetic data only. Run a local copy to create your own lead account.
 
 ## Choose a starting point
 
 | Experience | What you can try | What gets saved |
 | --- | --- | --- |
-| Public demo | Explore the credential compromise scenario without an account or API key | No changes to the incident queue |
+| Public demo | Run triage and investigation, explore the attack path, review requests and export a training report | No changes to the incident queue |
 | Scenario workbench | Sign in and rehearse one of 19 scenarios | Rehearsals stay separate from saved cases |
 | Operator console | Create an incident, attach evidence, request a decision and generate a report | Case records in the database, evidence and PDFs in private storage |
 
