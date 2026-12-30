@@ -1,471 +1,567 @@
-.ppDemo {
-  font-size: 14px;
-  line-height: 1.55;
-  color: #334155;
-  background: #f8fafc;
+.caseDemo {
+  --line: #dfe6f0;
+  --accent: #245de2;
+  --ink: #101c34;
   min-height: 100vh;
-  --line: #e2e8f0;
-  --blue: #2563eb;
+  background: #f6f8fc;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
 }
-.ppDemo button,
-.ppDemo summary,
-.ppDemo select {
+.caseWidth {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+.caseDemo button,
+.caseDemo summary {
   cursor: pointer;
 }
-.ppDemo :focus-visible {
-  outline: 3px solid #60a5fa;
-  outline-offset: 2px;
+.caseDemo :focus-visible {
+  outline: 3px solid #80adff;
+  outline-offset: 3px;
 }
-.ppDemo small {
-  display: block;
-  color: #64748b;
-  font:
-    600 11px/1.6 ui-monospace,
-    monospace;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
-}
-.ppTop,
-.ppActions,
-.ppMeta,
-.ppDemo nav,
-.ppBrand,
-.ppPerson,
-.ppHint,
-.ppNotice,
-.ppPanel h2,
-.ppBtn,
-.ppTag,
-.ppDemo aside button,
-.ppLink {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-}
-.ppTop {
-  height: 66px;
-  padding: 0 3vw;
-  background: white;
+.caseNav,
+.caseIntro {
   border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 30;
-}
-.ppSpace {
-  flex: 1;
-}
-.ppBrand strong {
-  display: block;
-  color: #0f172a;
-  font-size: 17px;
-  letter-spacing: -0.04em;
-}
-.ppBrand > span,
-.ppPerson > b {
-  background: linear-gradient(135deg, #6634e4, #a72be7);
-  display: grid;
-  place-items: center;
-  color: white;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-}
-.ppShell {
-  display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
-  max-width: 1960px;
-  margin: auto;
-}
-.ppDemo aside {
-  background: #fff;
-  border-right: 1px solid var(--line);
-  padding: 22px 15px;
-  height: calc(100vh - 66px);
-  position: sticky;
-  top: 66px;
-  overflow: auto;
-}
-.ppPerson,
-.ppTraining {
-  background: #f8fafc;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 13px;
-}
-.ppDemo aside > small {
-  margin: 24px 10px 8px;
-}
-.ppDemo aside button {
-  width: 100%;
-  border-radius: 9px;
-  padding: 10px 12px;
-  margin: 3px 0;
-  font-weight: 500;
-  text-align: left;
-}
-.ppDemo aside button b {
-  margin-left: auto;
-}
-.ppDemo aside button:hover,
-.ppDemo nav button:hover {
-  background: #f1f5f9;
-  color: #1d4ed8;
-}
-.ppDemo aside button.current,
-.ppBtn.primary {
-  background: var(--blue);
-  color: white;
-  border-color: var(--blue);
-}
-.ppTraining {
-  margin: 24px 0 15px;
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  font-size: 13px;
-}
-.ppTraining strong,
-.ppDemo aside a,
-.ppLink {
-  color: #1d4ed8;
-  font-weight: 600;
-}
-.ppTraining p {
-  margin-top: 4px;
-}
-.ppDemo aside a {
-  padding: 10px;
-}
-.ppCase {
-  padding: 18px clamp(14px, 2.4vw, 44px) 54px;
-  min-width: 0;
-}
-.ppHint {
-  font-size: 13px;
-  color: #475569;
-  margin-bottom: 14px;
-}
-.ppPanel,
-.ppDemo nav {
-  border-radius: 14px;
   background: white;
-  border: 1px solid var(--line);
-  box-shadow: 0 2px 3px #17255403;
 }
-.ppPanel {
-  padding: clamp(16px, 1.6vw, 26px);
-  min-width: 0;
-  overflow-wrap: anywhere;
+.caseNav .caseWidth,
+.caseBrand,
+.caseButton,
+.caseMeta,
+.caseMeta span,
+.caseIntro nav,
+.caseIntro button,
+.caseCard h2,
+.caseActions,
+.caseDone,
+.caseRow,
+.caseNote,
+.caseDemo footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
-.ppPanel h1,
-.ppPanel h2 {
-  font-weight: 700;
-  color: #0f172a;
-}
-.ppPanel h1 {
-  font-size: clamp(21px, 1.8vw, 29px);
-  letter-spacing: -0.035em;
-  line-height: 1.25;
-  margin: 7px 0 17px;
-}
-.ppPanel h2 {
-  font-size: 15px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-  flex-wrap: wrap;
-}
-.ppPanel h2 svg {
-  color: var(--blue);
-}
-.ppGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.caseNav .caseWidth {
+  height: 74px;
   gap: 20px;
 }
-.ppGrid .ppPanel:nth-child(2) h2 svg {
-  color: #059669;
+.caseBrand {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
 }
-.ppGrid .ppPanel:nth-child(3) h2 svg {
-  color: #d97706;
-}
-.ppGrid .ppPanel:nth-child(4) h2 svg {
-  color: #9333ea;
-}
-.ppPanel p,
-.ppPanel li {
-  margin: 9px 0;
-}
-.ppPanel ul {
-  list-style: disc;
-  padding-left: 18px;
-}
-.ppPanel .ppCode {
-  padding: 14px;
-  background: #f8fafc;
-  border: 1px solid #e8edf3;
-  color: #334155;
-  font:
-    13px/1.75 ui-monospace,
-    monospace;
-  border-radius: 9px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  margin-top: 14px;
-}
-.ppActions,
-.ppMeta,
-.ppDemo nav {
-  flex-wrap: wrap;
-}
-.ppMeta {
-  padding-top: 16px;
-  margin-top: 17px;
-  border-top: 1px solid #edf2f7;
-}
-.ppTag,
-.ppBtn {
-  display: inline-flex;
-  justify-content: center;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-weight: 600;
-}
-.ppBtn {
-  padding: 8px 12px;
-  text-transform: uppercase;
-  font-size: 12px;
-  transition:
-    box-shadow 0.18s,
-    filter 0.18s;
-  background: white;
-}
-.ppBtn:hover {
-  filter: brightness(0.97);
-  box-shadow: 0 2px 5px #0f172a12;
-}
-.ppBtn svg,
-.ppLink svg,
-.ppDemo aside svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-}
-.ppTag {
-  padding: 4px 8px;
-  font:
-    600 11px/1.6 ui-monospace,
-    monospace;
-  text-transform: uppercase;
-  border-radius: 6px;
-  background: #f8fafc;
-  vertical-align: middle;
-}
-.ppTag select {
-  color: #7e22ce;
-  background: transparent;
-}
-.ppDemo .blue,
-.ppDemo nav [aria-current] {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1d4ed8;
-}
-.ppDemo .purple {
-  color: #7e22ce;
-  background: #faf5ff;
-  border-color: #e9d5ff;
-}
-.ppDemo .green,
-.ppNotice {
-  background: #ecfdf5;
-  color: #047857;
-  border-color: #a7f3d0;
-}
-.ppDemo .amber,
-.ppDemo .ppApprovals {
-  background: #fffbeb;
-  color: #92400e;
-  border: 1px solid #fde68a;
-}
-.ppDemo .indigo {
-  background: #eef2ff;
-  color: #4338ca;
-  border-color: #c7d2fe;
-}
-.ppDemo .red {
-  background: #fff1f2;
-  color: #be123c;
-  border-color: #fecdd3;
-}
-.ppDemo nav {
-  margin: 20px 0;
-  gap: 4px;
-  padding: 6px;
-}
-.ppDemo nav button {
-  padding: 8px 13px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid transparent;
-  border-radius: 8px;
-}
-.ppNotice {
-  padding: 10px 15px;
-  border-radius: 10px;
-  margin-bottom: 16px;
-}
-.ppHint svg,
-.ppNotice svg {
-  flex: none;
-}
-.ppItem {
-  padding: 15px 0;
-  border-top: 1px solid var(--line);
-}
-.ppItem summary {
-  font-weight: 600;
-}
-.ppSteps {
+.caseBrand span {
+  background: var(--accent);
+  border-radius: 11px;
+  color: white;
+  width: 36px;
+  height: 36px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 14px 0;
+  place-items: center;
 }
-.ppSteps button {
-  text-align: left;
-  padding: 12px;
-  background: #f8fafc;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-.ppSteps b {
-  display: block;
+.caseLabel,
+.caseMeta span,
+.caseDone {
   font-size: 12px;
-  color: var(--blue);
+  font-weight: 600;
+  line-height: 1.4;
 }
-.ppSteps button:hover {
-  border-color: #93c5fd;
+.caseLabel {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #edf3ff;
+  color: #2455c6;
 }
-.ppDemo dialog {
-  margin: auto;
-  width: min(420px, 94vw);
-  color: #334155;
+.caseHome {
+  margin-left: auto;
+  font-weight: 500;
+  color: #475569;
+  font-size: 14px;
 }
-.ppDemo dialog::backdrop {
-  background: #0f172a66;
-  backdrop-filter: blur(3px);
+.caseHome:hover {
+  color: var(--accent);
 }
-.ppDemo dialog .ppActions {
-  justify-content: flex-end;
-  margin-top: 20px;
+.caseButton {
+  justify-content: center;
+  padding: 11px 17px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #294679;
+  background: white;
+  border: 1px solid #ccd7ec;
+  border-radius: 10px;
+  transition:
+    background 0.18s,
+    box-shadow 0.18s;
 }
-.ppMobile {
+.caseButton:hover {
+  background: #f2f6ff;
+  border-color: #93b1f1;
+}
+.caseButton svg,
+.caseIntro button svg,
+.caseDone svg,
+.caseDemo footer svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.casePrimary {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 3px 7px #2255cc1a;
+}
+.casePrimary:hover {
+  background: #194ac7;
+  border-color: #194ac7;
+}
+.caseNav .caseButton {
+  padding: 9px 17px;
+}
+.caseIntro {
+  background: linear-gradient(105deg, #fff 38%, #f4f8ff);
+  padding-top: clamp(25px, 3vw, 46px);
+}
+.caseMeta {
+  font:
+    500 12px/1.45 ui-monospace,
+    monospace;
+  color: #586981;
+  gap: 14px;
+}
+.caseMeta span {
+  font-family: system-ui;
+  background: #fff1f2;
+  color: #be2241;
+  border: 1px solid #fbd4dc;
+  padding: 4px 9px;
+  border-radius: 20px;
+  gap: 6px;
+}
+.caseMeta b {
+  font-weight: 600;
+}
+.caseMeta time {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.caseIntro h1 {
+  font-size: clamp(28px, 3vw, 39px);
+  font-weight: 750;
+  line-height: 1.17;
+  letter-spacing: -0.042em;
+  margin: 15px 0 9px;
+}
+.caseIntro p {
+  color: #50617a;
+  font-size: 16px;
+}
+.caseIntro nav {
+  margin-top: 25px;
+  gap: 30px;
+}
+.caseIntro nav button {
+  padding: 14px 2px;
+  color: #54657f;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.caseIntro nav button:hover,
+.caseIntro nav [aria-current] {
+  color: var(--accent);
+}
+.caseIntro nav [aria-current] {
+  border-color: var(--accent);
+}
+.caseIntro .caseReset {
+  margin-left: auto;
+  font-weight: 500;
+}
+.caseBody {
+  padding: 30px 0;
+}
+.caseColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.caseCard {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: clamp(20px, 2.3vw, 30px);
+  border-radius: 18px;
+  box-shadow: 0 4px 13px #112d5a04;
+  min-width: 0;
+}
+.caseCard h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+.caseCard h2 svg {
+  color: var(--accent);
+  width: 20px;
+}
+.caseCard h3 {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  margin-top: 24px;
+}
+.caseCard p {
+  color: #4a5d77;
+  margin-top: 8px;
+  max-width: 82ch;
+  overflow-wrap: anywhere;
+}
+.caseEvents {
+  margin-top: 19px;
+}
+.caseEvents summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 50px 16px 1fr 16px;
+  gap: 13px;
+  padding: 14px 0;
+  list-style: none;
+}
+.caseEvents summary::-webkit-details-marker {
   display: none;
 }
-@media (min-width: 1510px) {
-  .ppHead {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0 16px;
+.caseEvents time {
+  color: #61718b;
+  font:
+    500 13px ui-monospace,
+    monospace;
+}
+.caseEvents details {
+  position: relative;
+}
+.caseEvents details:not(:last-child):before {
+  content: '';
+  width: 2px;
+  background: #dce7ff;
+  position: absolute;
+  left: 70px;
+  top: 37px;
+  bottom: -37px;
+}
+.caseEvents i {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border: 2px solid white;
+  box-shadow: 0 0 0 3px #e2ebff;
+  border-radius: 50%;
+  margin-left: 2px;
+  position: relative;
+}
+.caseEvents details:last-child i {
+  background: white;
+  border: 2px dashed #8952d0;
+  box-shadow: 0 0 0 3px #f0e7ff;
+}
+.caseEvents strong {
+  display: block;
+  font-weight: 600;
+}
+.caseEvents small {
+  display: block;
+  font-size: 13px;
+  color: #65758d;
+}
+.caseEvents svg {
+  color: #697e9d;
+}
+.caseEvents summary:hover strong {
+  color: var(--accent);
+}
+.caseEvents [open] svg {
+  transform: rotate(180deg);
+}
+.caseEvents p {
+  font-size: 14px;
+  margin: 0 0 14px 92px;
+  padding: 12px;
+  background: #f5f8fc;
+  border-radius: 9px;
+}
+.caseBrief {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(155deg, #eff5ff, #fff 64%);
+  border-color: #cfdefc;
+}
+.caseBrief h2 {
+  color: #225acc;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.caseBrief dl {
+  margin: 18px 0 23px;
+}
+.caseBrief dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.caseBrief dt,
+.caseBrief dd {
+  font-size: 14px;
+}
+.caseBrief dt {
+  color: #5b6e88;
+}
+.caseBrief dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.caseBrief dd:first-of-type {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+.caseBrief .caseActions {
+  margin-top: auto;
+}
+.caseActions {
+  flex-wrap: wrap;
+  margin-top: 22px;
+  gap: 12px;
+}
+.caseBrief .caseButton,
+.caseDone {
+  flex: 1;
+  white-space: nowrap;
+}
+.caseDone {
+  color: #037957;
+  font-size: 14px;
+}
+.caseRow {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.caseNote {
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 16px 0;
+  background: #eefaf6;
+  color: #047559;
+  gap: 12px;
+}
+.caseNote.uncertain {
+  background: #f7f4ff;
+  color: #6f3bb7;
+}
+.caseNote svg {
+  flex: none;
+  width: 18px;
+}
+.caseNote p {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+.casePath .attackCanvas {
+  margin-top: 20px;
+}
+.caseChoices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+.caseChoices button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fbfcff;
+  padding: 20px;
+}
+.caseChoices button:hover {
+  border-color: #89aaf8;
+  background: #f2f6ff;
+}
+.caseChoices svg {
+  color: var(--accent);
+  width: 19px;
+}
+.caseChoices span {
+  font-size: 14px;
+  color: #536683;
+  margin-bottom: 9px;
+}
+.caseChoices svg:last-child {
+  margin-top: auto;
+}
+.caseDemo footer {
+  justify-content: center;
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 22px;
+}
+@media (max-width: 900px) {
+  .caseColumns {
+    grid-template-columns: 1fr;
   }
-  .ppHead h1 {
-    margin: 6px 0 0;
+  .caseChoices {
+    grid-template-columns: 1fr;
   }
-  .ppHead small,
-  .ppMeta {
-    grid-column: 1/-1;
+  .caseIntro nav {
+    gap: 17px;
   }
-  .ppHead .ppActions {
-    max-width: 750px;
+  .caseLabel span {
+    display: none;
+  }
+  .caseEvents summary {
+    padding: 11px 0;
+  }
+  .caseBrief {
+    order: -1;
   }
 }
-@media (max-width: 1050px) {
-  .ppMobile {
-    display: block;
+@media (max-width: 620px) {
+  .caseWidth {
+    width: 92%;
   }
-  .ppShell {
-    display: block;
+  .caseNav .caseWidth {
+    gap: 12px;
+    height: 62px;
   }
-  .ppDemo aside {
-    display: none;
+  .caseBrand {
+    font-size: 17px;
   }
-  .ppDemo aside.expanded {
-    display: block;
-    position: fixed;
-    top: 66px;
-    z-index: 25;
-    left: 0;
-    width: min(300px, 92vw);
-    box-shadow: 0 20px 50px #0f172a33;
-  }
-  .ppTop .ppDesktop {
-    display: none;
-  }
-}
-@media (max-width: 740px) {
-  .ppTop > .ppTag,
-  .ppBrand small {
-    display: none;
-  }
-  .ppGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ppSteps {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .ppTop {
-    gap: 6px;
-    padding: 0 10px;
-  }
-  .ppTop .ppBtn {
-    font-size: 11px;
-    padding: 8px;
-    gap: 5px;
-  }
-  .ppBrand strong {
-    font-size: 14px;
-  }
-  .ppDemo nav button {
-    padding: 7px 8px;
-  }
-  .ppBtn {
-    font-size: 11px;
-    padding: 8px;
-  }
-  .ppTop a.ppBtn svg {
-    display: none;
-  }
-  .ppMeta {
-    gap: 6px;
-  }
-  .ppTag {
-    font-size: 10px;
-  }
-  .ppPanel .ppCode {
-    font-size: 12px;
-  }
-  .ppSteps button {
-    font-size: 12px;
-  }
-  .ppBrand span {
+  .caseBrand span {
     width: 30px;
     height: 30px;
   }
-}
-@media (max-width: 480px) {
-  .ppBrand span {
+  .caseNav .caseButton {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .caseHome {
     display: none;
   }
-  .ppTop .ppBtn svg {
+  .caseNav .caseButton {
+    margin-left: auto;
+  }
+  .caseMeta {
+    gap: 7px;
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+  .caseMeta time {
+    padding-left: 7px;
+  }
+  .caseIntro h1 {
+    font-size: 26px;
+  }
+  .caseIntro p {
+    font-size: 14px;
+  }
+  .caseIntro nav {
+    gap: 0;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+  .caseIntro nav button {
+    font-size: 13px;
+    padding: 14px 0;
+  }
+  .caseIntro .caseReset {
+    margin-left: 0;
+  }
+  .caseReset span,
+  .caseIntro button:not(.caseReset) svg {
+    display: none;
+  }
+  .caseCard {
+    padding: 17px;
+  }
+  .caseBody {
+    padding-top: 18px;
+  }
+  .caseColumns {
+    gap: 15px;
+  }
+  .caseActions {
+    gap: 8px;
+  }
+  .caseButton {
+    padding: 10px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .caseDone {
+    font-size: 12px;
+  }
+  .caseBrief h3 {
+    margin-top: 16px;
+    font-size: 21px;
+  }
+  .caseBrief p {
+    font-size: 14px;
+  }
+  .caseBrief dl {
+    margin: 10px 0 18px;
+  }
+  .caseEvents p {
+    margin-left: 0;
+    position: relative;
+  }
+  .caseEvents strong {
+    font-size: 14px;
+  }
+  .caseDemo footer {
+    font-size: 12px;
+  }
+  .caseChoices {
+    margin-top: 16px;
+  }
+  .caseBrief .caseButton svg:last-child:not(:first-child) {
     display: none;
   }
 }
-
-.ppDemo .attackCanvas {
+@media (max-width: 360px) {
+  .caseNav .caseWidth {
+    gap: 6px;
+  }
+  .caseNav .caseLabel {
+    padding: 2px 5px;
+    font-size: 10px;
+  }
+  .caseNav .caseButton {
+    padding: 8px;
+  }
+  .caseIntro nav button {
+    font-size: 12px;
+  }
+  .caseActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+.caseDemo .attackCanvas {
   height: 448px;
   display: flex;
   flex-direction: column;
 }
-.ppDemo .attackLegend {
+.caseDemo .attackLegend {
   position: static;
   display: flex;
   align-items: center;
@@ -477,39 +573,39 @@
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
 }
-.ppDemo .attackLegend > div {
+.caseDemo .attackLegend > div {
   margin: 0;
 }
-.ppDemo .attackCanvas .react-flow {
+.caseDemo .attackCanvas .react-flow {
   min-height: 0;
   flex: 1;
 }
-.ppDemo .react-flow__edge-textbg {
+.caseDemo .react-flow__edge-textbg {
   fill: white !important;
 }
-.ppDemo .react-flow__controls-button {
+.caseDemo .react-flow__controls-button {
   background: white;
   color: #334155;
   fill: currentColor;
 }
-.ppDemo .react-flow__controls-button svg {
+.caseDemo .react-flow__controls-button svg {
   fill: currentColor;
 }
 @media (max-width: 799px) {
-  .ppDemo .attackCanvas {
+  .caseDemo .attackCanvas {
     height: 710px;
   }
-  .ppDemo .attackLegend {
+  .caseDemo .attackLegend {
     display: grid;
     justify-content: start;
     gap: 4px;
   }
-  .ppDemo .attackLegend span {
+  .caseDemo .attackLegend span {
     font-size: 10px;
   }
 }
 @media (min-width: 1740px) {
-  .ppDemo .attackCanvas {
+  .caseDemo .attackCanvas {
     height: 330px;
   }
 }

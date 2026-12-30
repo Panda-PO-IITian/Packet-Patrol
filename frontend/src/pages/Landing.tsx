@@ -549,7 +549,7 @@ export const Landing: React.FC = () => {
                 Inspect Scenario 01: Credential Compromise &amp; Customer Data Exposure
               </h3>
               <p className="mt-3 text-sm text-blue-100 leading-relaxed">
-                Test the live public preview without creating an account. Examine real AI triage outputs, interactive attack graphs, IOC indicators, the 72-hour countdown clock, and sealed SHA-256 timeline blocks.
+                Review a suspicious login, trace the attack path and choose how to respond. Try the simulated case without signing in.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
