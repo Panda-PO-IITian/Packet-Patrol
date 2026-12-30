@@ -712,3 +712,26 @@
     padding: 6px 0;
   }
 }
+@media print {
+  .caseDemo,
+  .caseDemo .caseIntro p,
+  .caseDemo .caseReport p,
+  .caseDemo footer {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+  .caseDemo .caseBody,
+  .caseDemo .caseIntro .caseWidth {
+    padding: 10px 0;
+  }
+  .caseDemo .caseReport h3,
+  .caseDemo .caseLog,
+  .caseDemo .caseNote,
+  .caseDemo footer {
+    margin: 8px 0;
+  }
+  .caseDemo .caseLog,
+  .caseDemo .caseNote {
+    padding: 8px;
+  }
+}
