@@ -13,13 +13,10 @@ import { GitBranch } from 'lucide-react';
 import { AttackGraphResponse } from '../types';
 
 interface AttackGraphProps {
-  trainingLayout?: 'column' | 'fold' | 'row';
   graphData?: AttackGraphResponse | null;
 }
 
-export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, trainingLayout }) => {
-  const vertical = trainingLayout === 'column';
-  const fold = trainingLayout === 'fold';
+export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData }) => {
   const hasNodes = Boolean(graphData && graphData.nodes && graphData.nodes.length > 0);
 
   const { nodes, edges } = useMemo(() => {
@@ -28,17 +25,14 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, trainingLay
     }
 
     // Convert API nodes with uniform height, vertical centering, and level handle alignment
-    const convertedNodes: Node[] = graphData.nodes.map((n, index) => {
+    const convertedNodes: Node[] = graphData.nodes.map((n) => {
       const isDirect = n.data.is_direct_evidence ?? (n.data.evidence_type === 'DIRECT_EVIDENCE');
       const sublabel = n.data.sublabel || n.data.asset || (n.data.technique ? `MITRE ${n.data.technique}` : '');
       return {
         id: n.id,
-        // Fit the four-event exercise around a single bend on laptop screens.
-        position: vertical ? { x: 50, y: index * 155 }
-          : fold ? { x: index === 1 || index === 2 ? 415 : 0, y: index < 2 ? 0 : 182 }
-          : { x: n.position.x || 50, y: n.position.y || 140 },
-        sourcePosition: vertical || (fold && index === 1) ? Position.Bottom : fold && index === 2 ? Position.Left : Position.Right,
-        targetPosition: vertical || (fold && index === 2) ? Position.Top : fold && index === 3 ? Position.Right : Position.Left,
+        position: { x: n.position.x || 50, y: n.position.y || 140 },
+        sourcePosition: Position.Right,
+        targetPosition: Position.Left,
         data: {
           label: `${n.data.label}${sublabel ? `\n(${sublabel})` : ''}`,
         },
@@ -48,7 +42,7 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, trainingLay
           border: isDirect ? '2px solid #2563eb' : '2px dashed #9333ea',
           borderRadius: '8px',
           padding: '10px 14px',
-          fontSize: trainingLayout ? '14px' : '12px',
+          fontSize: '12px',
           fontWeight: 600,
           width: 220,
           height: 84,
@@ -82,7 +76,7 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, trainingLay
         label: cleanLabel,
         labelStyle: {
           fill: isDirect ? '#1d4ed8' : '#7e22ce',
-          fontSize: trainingLayout ? 11 : 9,
+          fontSize: 9,
           fontWeight: 700,
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
           letterSpacing: '0.04em',
@@ -112,7 +106,7 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, trainingLay
     });
 
     return { nodes: convertedNodes, edges: convertedEdges };
-  }, [graphData, vertical, fold, trainingLayout]);
+  }, [graphData]);
 
   if (!hasNodes) {
     return (
@@ -136,9 +130,9 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, trainingLay
   }
 
   return (
-    <div className="attackCanvas h-[480px] w-full bg-slate-50/50 rounded-xl border border-slate-200/80 relative overflow-hidden shadow-xs">
+    <div className="h-[480px] w-full bg-slate-50/50 rounded-xl border border-slate-200/80 relative overflow-hidden shadow-xs">
       {/* Legend Badge */}
-      <div className="attackLegend absolute top-3 left-3 z-10 bg-white/95 border border-slate-200 rounded-lg p-3 text-xs space-y-1.5 backdrop-blur-xs shadow-xs">
+      <div className="absolute top-3 left-3 z-10 bg-white/95 border border-slate-200 rounded-lg p-3 text-xs space-y-1.5 backdrop-blur-xs shadow-xs">
         <div className="font-semibold text-slate-900">ATTACK PATH TAXONOMY</div>
         <div className="flex items-center space-x-2">
           <span className="w-3 h-3 rounded-sm bg-white border-2 border-blue-600"></span>
@@ -162,7 +156,7 @@ export const AttackGraph: React.FC<AttackGraphProps> = ({ graphData, trainingLay
           },
         }}
         fitView
-        fitViewOptions={{ padding: trainingLayout ? 0.08 : 0.2, maxZoom: trainingLayout ? 1.2 : 2 }}
+        fitViewOptions={{ padding: 0.2 }}
       >
         <Background color="#cbd5e1" gap={16} />
         <Controls className="bg-white border border-slate-200 text-slate-700 shadow-xs" />
